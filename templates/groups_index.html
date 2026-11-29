@@ -1,0 +1,9 @@
+{% extends 'group_base.html' %}{% block title %}모임 게시판{% endblock %}{% block content %}
+<div class="section-heading page-heading"><div><p class="eyebrow">FIND YOUR LITTLE CONNECTION</p><h1>같이할 사람을 찾고 있나요?</h1><p class="copy">활동 중인 모임을 둘러보고, 마음에 드는 게시판에 들러보세요.</p></div><a class="primary" href="{{ url_for('groups.create') }}" data-fade>+ 모임 만들기</a></div>
+<form class="board-search" method="get" action="{{ url_for('groups.index') }}"><label class="sr-only" for="group-search">모임 검색</label><input id="group-search" name="q" value="{{ query }}" maxlength="100" placeholder="모임 이름, 소개, 장소로 검색해 보세요"><input type="hidden" name="category" value="{{ selected_category }}"><button class="secondary">검색</button></form>
+<nav class="board-categories tabs" aria-label="모임 카테고리"><a class="{{ 'selected' if not selected_category }}" href="{{ url_for('groups.index',q=query) }}" {% if not selected_category %}aria-current="true"{% endif %}>전체</a>{% for key,label in categories.items() %}<a class="{{ 'selected' if selected_category==key }}" href="{{ url_for('groups.index',q=query,category=key) }}" {% if selected_category==key %}aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<div class="list-caption"><p>{{ pagination.total }}개의 모임{% if query %} · ‘{{ query }}’ 검색 결과{% endif %}</p>{% if query or selected_category %}<a href="{{ url_for('groups.index') }}">전체 모임 보기 ↗</a>{% endif %}</div>
+{% if cards %}{% include 'group_cards.html' %}{% else %}<div class="paper-panel board-empty"><h2>{{ '찾는 모임이 아직 없어요.' if query or selected_category else '아직 열린 모임이 없어요.' }}</h2><p class="copy">다른 카테고리로 찾아보거나, 직접 모임을 시작해 볼까요?</p><a class="small-link" href="{{ url_for('groups.create') }}">첫 만남 만들기 →</a></div>{% endif %}
+{% set page_endpoint='groups.index' %}{% set page_args={'q':query,'category':selected_category} %}{% include 'pagination.html' %}
+{% endblock %}
+{# GET 검색어·카테고리를 유지하는 모임 목록. 실제 필터링은 groups.listing의 바인딩 SQL에서 수행한다. #}

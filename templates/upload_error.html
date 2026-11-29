@@ -1,0 +1,2 @@
+{% extends 'group_base.html' %}{% block title %}사진 크기 확인{% endblock %}{% block content %}<div class="paper-panel"><h1>사진 용량이 너무 커요.</h1><p class="copy">사진은 최대 5장, 장당 5MB까지 올릴 수 있어요.<br>작은 사진으로 다시 시도해 주세요.</p><a class="secondary" href="/my-groups">내 모임으로 돌아가기</a></div>{% endblock %}
+{# 요청 전체가 30MB를 초과했을 때 Flask의 413 오류 처리에서 보여주는 안내 화면. #}

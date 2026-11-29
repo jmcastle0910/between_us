@@ -1,0 +1,45 @@
+우리의 틈 — 실행 검증 요약
+검증일: 2026-10-13 (Asia/Seoul)
+수행: AI 지원 도구 / 임시 DB·별도 서버 사용
+
+[Python 자동 회귀 검사]
+실행: venv/bin/python -B -m unittest discover -q
+----------------------------------------------------------------------
+Ran 73 tests in 1.360s
+
+OK
+
+[JavaScript 논리 검사]
+실행: node scripts/verify_revision_logic.cjs
+PASS: 시간표 ID 6항목
+PASS: 검색 안내 4항목 / JS 문법 2파일
+
+[브라우저 검사]
+실행: scripts/verify_revision_browser.cjs, Playwright 1.62.1
+최종 결과: PASS / 16 checks
+구성: 수정 전 오류 재현 2개 + 수정 후 PC 7개 + 모바일 에뮬레이션 7개
+각 시나리오 원본: browser-results.json
+실제 휴대폰, Wi-Fi, Safari 검사 아님.
+
+[수정 전 Python 보관본 재현]
+비ASCII 로그인 CSRF: TypeError
+알림 since 상한 초과: OverflowError
+알림 전체 삭제 through 상한 초과: OverflowError
+알림 읽음 through 상한 초과: OverflowError
+배포한 before-code 파일로도 재현 확인.
+이는 수정 전 문제의 재현 결과이며 현재 버전의 실패가 아님.
+
+[실행 준비 점검]
+pip check: No broken requirements found.
+소스·템플릿·정적 파일만 복사한 별도 폴더:
+로그인, 관심 저장, 시간표 저장, 메인, 모임 개설 화면 PASS
+기존 가상환경 패키지 사용. 새 환경 설치 검사 아님.
+
+[현재 운영 파일 확인]
+검증 작업 전후 아래 실행 파일들의 SHA-256이 동일함.
+app.py: 2009e9e831090b4180caf75cac755f991ea98db5326f32cc98e3af59034507bc
+groups.py: 48da8f9d3095e33114076443fd5ac0e00b017b01f211d1c726b09ff17091a7e8
+input_validation.py: 915ffeb9c809c5fe4ae453a4f84c07996ce4bf49d8b6ee55750e0a6195bb268b
+onboarding.js: e9d75a1433156644572077575e1b943c1f98ea08cbc7ed91a40a7b25b7cb0bb6
+main.js: fb5dd720ed9ea0b0b138e0df2aa61b597018292c17294555763618b0df153fb6
+운영 기능 코드는 추가 변경하지 않음. 테스트·문서·증거·README만 추가/정리함.

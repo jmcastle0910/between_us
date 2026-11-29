@@ -1,0 +1,7 @@
+{% extends 'group_base.html' %}{% block title %}내 모임{% endblock %}{% block content %}
+<a class="small-link" href="{{ url_for('mypage') }}" data-fade>← 마이페이지</a><div class="section-heading page-heading"><div><p class="eyebrow">MY LITTLE CONNECTIONS</p><h1>함께하는 우리의 틈.</h1><p class="copy">현재 활동 중인 내 모임을 만나보세요. 활동이 종료된 모임은 표시되지 않아요.</p></div><a class="primary" href="/groups/new" data-fade>+ 모임 만들기</a></div>
+{% set cards=joined %}{% include 'group_cards.html' %}
+{% if pending %}<section class="pending-section"><h2>신청한 모임</h2>{% for group in pending %}<div class="member-row"><div><a href="{{ url_for('groups.board',group_id=group.id) }}">{{ group.title }} <span class="news-dot" data-unread-group="{{ group.id }}" {% if not notification_state.groups.get(group.id|string) %}hidden{% endif %}><span class="sr-only">새 소식</span></span></a>{% if group.status=='rejected' %}<p class="rejection-note">거절 사유: {{ group.rejection_reason or '이전 신청이 거절되었어요.' }}</p>{% endif %}</div><span class="badge">{{ '승인 대기' if group.status=='pending' else '신청 거절 · 다시 신청 가능' }}</span></div>{% endfor %}</section>{% endif %}
+{% if other_news %}<section class="pending-section"><h2>이전 모임의 새 소식</h2><p class="quiet">탈퇴했거나 활동이 끝난 모임의 소식은 상단 알림 종에서 확인할 수 있어요.</p>{% for group in other_news %}<p>{{ group.title }} <span class="news-dot" data-unread-group="{{ group.id }}"><span class="sr-only">새 소식</span></span></p>{% endfor %}</section>{% endif %}
+{% endblock %}
+{# 가입·대기/반려·이전 모임 소식을 구분한다. 단순 목록 열람으로 알림을 읽음 처리하지 않는다. #}

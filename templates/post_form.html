@@ -1,0 +1,14 @@
+{% extends 'group_base.html' %}{% block title %}게시글 {{ '수정' if post_id else '작성' }}{% endblock %}{% block content %}
+<div class="page-heading"><p class="eyebrow">A NOTE FOR OUR PEOPLE</p><h1>우리 모임에 남기는 이야기.</h1><p class="copy">{{ group.title }} · 모임장과 부관리자가 게시글을 관리할 수 있어요.</p></div>
+<form class="group-form paper-panel" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
+  {# CSRF와 별개인 제출 키: 동일한 새 글 폼을 재전송해도 글과 알림은 한 번만 생성한다. #}
+  {% if not post_id %}<input type="hidden" name="request_key" value="{{ request_key }}">{% endif %}
+  <label>글 제목<input name="title" value="{{ values.title|default('') }}" maxlength="100" required></label>
+  <label>글 내용<textarea name="body" rows="12" maxlength="10000" required placeholder="만나는 장소, 준비물, 오늘의 이야기를 남겨주세요.">{{ values.body|default('') }}</textarea></label>
+  {% if images %}<p class="field-note">기존 사진 · 체크한 사진은 게시글에서 제외돼요.</p><div class="existing-photos">{% for image in images %}<label class="photo-option"><img src="{{ url_for('groups.post_image',group_id=group.id,post_id=post_id,image_id=image.id) }}" alt="첨부 사진 {{ loop.index }}"><span><input type="checkbox" name="remove_images" value="{{ image.id }}"> 이 사진 빼기</span></label>{% endfor %}</div>{% endif %}
+  <label class="upload-field">사진 첨부 (선택)<input type="file" name="images" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple data-photo-input></label>
+  <p class="field-note">최대 5장 · 장당 5MB · JPG, PNG, WEBP<br>사진을 새로 고르면 이전 선택을 대체해요.</p><p class="error" data-photo-error role="alert"></p><div class="photo-previews" data-photo-previews></div>
+  {% if error %}<p class="error" role="alert">{{ error }} 사진을 다시 선택해 주세요.</p>{% endif %}
+  <div class="form-actions"><a class="secondary" href="{{ url_for('groups.board',group_id=group.id) }}">취소</a><button class="primary">게시글 저장하기 →</button></div>
+</form>{% endblock %}
+{# 관리자의 글·사진 작성/수정 폼. multipart로 파일을 보내며 클라이언트 제한과 별개로 서버에서 검사한다. #}

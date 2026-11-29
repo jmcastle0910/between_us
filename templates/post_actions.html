@@ -1,0 +1,10 @@
+{# 게시판과 관리 화면이 같은 버튼을 재사용한다. 삭제 권한은 서버에서도 다시 검사한다. #}
+<div class="post-actions" role="group" aria-label="게시글 관리">
+  <a class="action-button action-edit" aria-label="게시글 수정" href="{{ url_for('groups.post_editor',group_id=group.id,post_id=post.id) }}">수정</a>
+  {% if member.role=='owner' or post.author_id==session['student_id'] %}
+  <form class="action-form" action="{{ url_for('groups.delete_post',group_id=group.id,post_id=post.id) }}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
+    <button class="action-button action-delete" aria-label="게시글 삭제" data-confirm="이 게시글을 삭제할까요? 첨부 사진도 게시판에서 사라져요.">삭제</button>
+  </form>
+  {% endif %}
+</div>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fefae0">
+  <title>로그인 · 우리의 틈</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+  <script src="{{ url_for('static', filename='js/login.js') }}" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="wash wash-one"></div><div class="wash wash-two"></div>
+    <span class="whisper w1">오늘 점심 같이 먹을래?</span>
+    <span class="whisper w2">공강인데, 한 게임 어때?</span>
+    <span class="whisper w3">책 읽을 사람?</span>
+    <span class="whisper w4">같이 공부하면 덜 지루하잖아.</span>
+    <span class="whisper w5">우리 잠깐 걸을까?</span>
+    <span class="whisper w6">수업 끝나고 뭐 해?</span>
+    <span class="whisper w7">나도 같이 해도 돼?</span>
+    <span class="whisper w8">좋아, 거기서 만나!</span>
+    <span class="whisper w9">딱 한 판만 더!</span>
+    <span class="whisper w10">오늘은 무슨 책 읽어?</span>
+    <span class="whisper w11">커피 마시면서 얘기하자.</span>
+    <span class="whisper w12">발표 연습, 서로 봐줄까?</span>
+    <span class="whisper w13">운동화 챙겨 왔어?</span>
+    <span class="whisper w14">처음인데 같이 가도 돼?</span>
+    <span class="whisper w15">당연하지, 같이 하자.</span>
+    <span class="whisper w16">내일도 이 시간에 만나.</span>
+  </div>
+  <header class="site-header"><span class="header-label">BETWEEN US</span><span class="campus-label">경동대학교 · 양주캠퍼스</span></header>
+  <main class="login-layout">
+    <section class="login-panel" aria-labelledby="login-heading">
+      <img class="brand-logo" src="{{ url_for('static', filename='images/between-us-logo-black-exact.png') }}" alt="우리의 틈 · Between Us" width="1774" height="887">
+      <div class="intro"><p class="eyebrow">우리의 시간이 만나는 곳</p><h1 id="login-heading">너와 나, 그 사이의 틈.</h1><p class="intro-copy">학교 계정으로 로그인하고<br>함께할 사람들을 만나보세요.</p></div>
+      <form method="post" class="login-form" id="login-form">
+        <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
+        <div class="field"><label for="student-id">학번</label><div class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><input id="student-id" name="student_id" type="text" inputmode="numeric" autocomplete="username" placeholder="학번을 입력해 주세요" value="{{ student_id }}" maxlength="20" required {% if error %}aria-describedby="login-error" aria-invalid="true"{% endif %}></div></div>
+        <div class="field"><label for="password">비밀번호</label><div class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg><input id="password" name="password" type="password" autocomplete="current-password" placeholder="비밀번호를 입력해 주세요" maxlength="128" required {% if error %}aria-describedby="login-error" aria-invalid="true"{% endif %}></div></div>
+        <label class="remember"><input id="remember" type="checkbox" name="remember" {% if remember %}checked{% endif %}><span>로그인 정보 저장하기</span></label>
+        {% if error %}<p class="error-message" id="login-error" role="alert">{{ error }}</p>{% endif %}
+        <button class="login-button" type="submit"><span>로그인</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+      </form>
+      <p class="form-note">경동대학교 재학생을 위한 작은 만남의 공간</p>
+    </section>
+  </main>
+  <footer class="site-footer"><span>빈 시간에, 새로운 연결.</span><span>© BETWEEN US</span></footer>
+</body>
+</html>
+{# 학교 인증이 아닌 테스트 로그인 폼. 학번 기억하기만 제공하며 비밀번호는 저장하지 않는다. #}

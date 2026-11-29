@@ -1,0 +1,10 @@
+{# 검색 조건은 page_args로 유지한다. 빈 목록과 한 페이지 목록에는 번호를 표시하지 않는다. #}
+{% if pagination.pages>1 %}
+<nav class="pagination" aria-label="페이지 이동">
+  {% if pagination.page>1 %}<a href="{{ url_for(page_endpoint,page=pagination.page-1,**page_args) }}" data-group-page="{{ pagination.page-1 }}">이전</a>{% else %}<span class="page-disabled" aria-disabled="true">이전</span>{% endif %}
+  {% for number in pagination.numbers %}
+  {% if number==pagination.page %}<span class="page-current" aria-current="page">{{ number }}</span>{% else %}<a class="{{ 'far-page' if (number-pagination.page)|abs>1 else '' }}" href="{{ url_for(page_endpoint,page=number,**page_args) }}" data-group-page="{{ number }}">{{ number }}</a>{% endif %}
+  {% endfor %}
+  {% if pagination.page<pagination.pages %}<a href="{{ url_for(page_endpoint,page=pagination.page+1,**page_args) }}" data-group-page="{{ pagination.page+1 }}">다음</a>{% else %}<span class="page-disabled" aria-disabled="true">다음</span>{% endif %}
+</nav><p class="page-caption">{{ pagination.page }} / {{ pagination.pages }} 페이지</p>
+{% endif %}

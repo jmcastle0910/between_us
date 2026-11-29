@@ -1,0 +1,6 @@
+<div class="group-grid">{% for group in cards %}
+<a class="group-card" href="{{ url_for('groups.board',group_id=group.id) }}" data-category="{{ group.category }}" data-search="{{ group.title }} {{ group.description }} {{ group.location }}" data-fade>
+<div class="visual {{ group.category }}">{{ categories[group.category] }}<br><small>{{ '매주 함께' if group.recurrence=='weekly' else '가볍게 한 번' }}</small></div>
+<div class="card-copy"><span class="category">{{ categories[group.category] }}</span><h3>{{ group.title }} <span class="news-dot" data-unread-group="{{ group.id }}" {% if not notification_state.groups.get(group.id|string) %}hidden{% endif %}><span class="sr-only">새 소식</span></span></h3><p>{{ group.description[:80] }}</p><div class="meta"><span>{{ group|meeting_label }}<br>{{ group.location }}</span><span>{{ group.member_count }} / {{ group.max_members }}명{% if group.member_count>=group.max_members %}<br>정원 마감 · 신청 가능{% endif %}</span></div></div></a>
+{% else %}<p class="empty">현재 활동 중인 모임이 없어요. 첫 만남을 만들어 볼까요?</p>{% endfor %}</div>
+{# 메인·게시판·내 모임·검색 API가 재사용하는 카드. 사용자 텍스트에 safe 필터를 쓰지 않아 Jinja 이스케이프를 유지한다. #}

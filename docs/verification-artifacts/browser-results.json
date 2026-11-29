@@ -1,0 +1,149 @@
+{
+  "started_at": "2026-10-13T01:48:27.744Z",
+  "scopes": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1365,
+        "height": 900
+      },
+      "environment": {
+        "secure": true,
+        "uuid": "function"
+      }
+    },
+    {
+      "name": "mobile-http",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "environment": {
+        "secure": false,
+        "uuid": "undefined"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "수정 전 HTTP 시간표 추가 오류 재현",
+      "status": "PASS",
+      "detail": {
+        "environment": {
+          "secure": false,
+          "uuid": "undefined"
+        },
+        "error": "crypto.randomUUID is not a function",
+        "source": "/private/tmp/between-us-pages.4jNDtX/static/js/onboarding.js"
+      }
+    },
+    {
+      "name": "수정 전 검색 조건 안내 오류 재현",
+      "status": "PASS",
+      "detail": {
+        "source": "/private/tmp/between-us-pages.4jNDtX/static/js/main.js"
+      }
+    },
+    {
+      "name": "desktop: 로그인·관심 선택·시간표 불러오기",
+      "status": "PASS",
+      "detail": {
+        "secure": true,
+        "uuid": "function"
+      }
+    },
+    {
+      "name": "desktop: 일정 추가·수정 및 개수 유지",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop: 겹치는 일정 거부",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop: 선택한 일정만 삭제",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop: 전체 저장·재진입·새로고침 후 유지",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop: 검색어·카테고리·전체 빈 결과 문구 및 새로고침",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop: 메인·시간표 가로 넘침 없음 / JS 예외 없음",
+      "status": "PASS",
+      "detail": {
+        "main": {
+          "width": 1365,
+          "scrollWidth": 1365
+        },
+        "timetable": {
+          "width": 1365,
+          "scrollWidth": 1365
+        }
+      }
+    },
+    {
+      "name": "mobile-http: 로그인·관심 선택·시간표 불러오기",
+      "status": "PASS",
+      "detail": {
+        "secure": false,
+        "uuid": "undefined"
+      }
+    },
+    {
+      "name": "mobile-http: 일정 추가·수정 및 개수 유지",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile-http: 겹치는 일정 거부",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile-http: 선택한 일정만 삭제",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile-http: 전체 저장·재진입·새로고침 후 유지",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile-http: 검색어·카테고리·전체 빈 결과 문구 및 새로고침",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile-http: 메인·시간표 가로 넘침 없음 / JS 예외 없음",
+      "status": "PASS",
+      "detail": {
+        "main": {
+          "width": 390,
+          "scrollWidth": 390
+        },
+        "timetable": {
+          "width": 390,
+          "scrollWidth": 390
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    "before-http-error.png",
+    "before-search-wrong-message.png",
+    "desktop-timetable.png",
+    "desktop-search-no-result.png",
+    "desktop-empty-main.png",
+    "mobile-http-timetable.png",
+    "mobile-http-search-no-result.png",
+    "mobile-http-empty-main.png"
+  ],
+  "limits": [
+    "모바일은 390x844 브라우저 에뮬레이션이며 실제 휴대폰·Wi-Fi·Safari 검증이 아니다.",
+    "시간표의 HTTP 재현 주소는 별도 테스트 도메인이다. 실제 5002 서버와 데이터는 사용하지 않는다.",
+    "수정 전 재현은 선택적으로 지정한 당시 onboarding.js에 한정한다."
+  ],
+  "status": "PASS",
+  "finished_at": "2026-10-13T01:48:32.144Z"
+}

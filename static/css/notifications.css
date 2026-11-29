@@ -1,0 +1,22 @@
+.notification-widget{position:relative}.notification-bell{position:relative;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--forest);cursor:pointer}
+/* 전역 nav span의 여백/테두리와 flex 늘어남이 알림 점을 타원으로 만들지 않도록 고정한다. */
+html body .news-dot{display:inline-block;box-sizing:border-box;width:8px;min-width:8px;max-width:8px;height:8px;min-height:8px;max-height:8px;aspect-ratio:1/1;padding:0;border:0;border-radius:50%;background:#dc4545;box-shadow:0 0 0 2px var(--surface);flex:0 0 8px;align-self:center;line-height:0;vertical-align:middle;margin:0 0 0 6px}.news-dot[hidden]{display:none!important}.notification-bell>.news-dot{position:absolute;right:2px;top:2px;margin:0}
+.notification-panel{position:absolute;right:0;top:48px;width:360px;max-height:65vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px #28361825;padding:20px;z-index:20}.notification-panel[hidden]{display:none}.notification-panel h2{margin:0;font-size:19px}.notification-panel .quiet{font-size:11px}
+.notification-entry{margin-top:8px;width:100%;padding:13px;text-align:left;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:inherit;font-size:12px;line-height:1.7;cursor:pointer;overflow-wrap:anywhere}.notification-entry.unread{border-left:3px solid #dc4545}.notification-entry.read{opacity:.68}.notification-entry time{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.notification-toasts{position:fixed;right:24px;bottom:24px;width:min(360px,calc(100vw - 40px));z-index:50;display:grid;gap:10px;pointer-events:none}.notification-toast{background:var(--forest);color:var(--paper);border-radius:13px;padding:18px 22px;font-size:13px;line-height:1.7;box-shadow:0 8px 30px #28361825;animation:toast-in .25s ease;overflow-wrap:anywhere}
+.member-controls{display:flex;gap:6px;flex-wrap:wrap}.member-row{flex-wrap:wrap}.member-controls .mini-button{font-size:10px}.danger-action{color:#a63333!important}
+.account-card h2 .account-card-title{font:inherit;color:var(--ink)}
+@keyframes toast-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:600px){html body .main-header nav{gap:9px}.header-inner{padding:15px 14px;gap:8px}.notification-panel{position:fixed;top:80px;left:16px;right:16px;width:auto;max-height:65vh}.notification-bell{width:31px;height:31px}.notification-toasts{right:20px;bottom:20px}}
+@media(prefers-reduced-motion:reduce){.notification-toast{animation:none}}
+/* 미확인 빨간 점·알림 목록·일시 메시지·멤버 관리 버튼의 표시 스타일. 권한 자체는 CSS로 제어하지 않는다. */
+/* 읽기와 삭제 행동은 분리한다. 전체 삭제와 항목 삭제는 같은 색/테두리 규칙을 쓴다. */
+.notification-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.notification-clear,.notification-delete{display:inline-flex;align-items:center;justify-content:center;border:1px solid #e8c3b7;border-radius:8px;background:#fff4ef;color:#a63333;font:inherit;cursor:pointer;flex-shrink:0}
+.notification-clear{min-height:36px;padding:7px 10px;font-size:11px;white-space:nowrap}
+.notification-delete{width:36px;height:36px;margin-top:8px;padding:0;font-size:20px;line-height:1}
+.notification-clear:hover,.notification-delete:hover{background:#fae4dc}
+.notification-clear:disabled,.notification-delete:disabled{opacity:.45;cursor:default}
+.notification-row{display:flex;align-items:flex-start;gap:8px}.notification-row>form{flex:1;min-width:0;margin:0}
+.notification-error{font-size:11px;line-height:1.7;color:#a63333;margin:12px 0}
+@media(max-width:600px){.notification-delete{width:40px;height:40px}.notification-clear{min-height:40px}}

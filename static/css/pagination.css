@@ -1,0 +1,8 @@
+/* 페이지 번호는 공통 크기로 표시하고 모바일에서는 현재 페이지의 이웃 번호에 집중한다. */
+html body .pagination{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:28px}
+html body .pagination a,html body .pagination>span{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:12px;line-height:18px;color:var(--forest)}
+html body .pagination a:hover{background:#e5e8bf;border-color:#c4cca1}
+html body .pagination .page-current{background:var(--olive);border-color:var(--olive);color:var(--paper)}
+html body .pagination .page-disabled{opacity:.4;background:transparent}
+.page-caption{text-align:center;font-size:11px;color:var(--muted);margin:12px 0 0}
+@media(max-width:600px){html body .pagination .far-page{display:none}html body .pagination a,html body .pagination>span{min-height:44px;min-width:40px;padding:8px 10px}}

@@ -1,0 +1,9 @@
+{% extends 'group_base.html' %}{% block title %}마이페이지{% endblock %}{% block content %}
+<div class="page-heading"><p class="eyebrow">MY LITTLE SPACE</p><h1>나의 틈을 정리하는 곳.</h1><p class="copy">함께하는 모임부터 나만의 시간표까지, 한곳에서 관리해요.</p></div>
+<section class="profile-panel paper-panel"><div class="profile-identity"><span class="large-avatar" aria-hidden="true">{{ session['name'][0] }}</span><div><h2>{{ session['name'] }}님</h2><p class="copy">경동대학교 · 양주캠퍼스</p><p class="quiet">학번 {{ session['student_id'] }}</p></div></div><form id="logout-form" method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}"><button class="logout-button">로그아웃</button></form></section>
+<div class="account-grid">
+  <a class="account-card" href="{{ url_for('groups.mine') }}" data-fade><p class="eyebrow">MY GROUPS</p><h2><span class="account-card-title">내 모임 <i class="news-dot" data-unread-all {% if not notification_state.count %}hidden{% endif %}><span class="sr-only">새 소식</span></i></span><span>↗</span></h2><p class="copy">가입한 모임 {{ summary.joined }}개{% if summary.pending %} · 승인 대기 {{ summary.pending }}개{% endif %}</p><p class="quiet">모임 게시판과 신청 상태를 확인해요.</p></a>
+  <a class="account-card" href="{{ url_for('timetable') }}" data-fade><p class="eyebrow">MY WEEK</p><h2>내 시간표 <span>↗</span></h2><p class="copy">{{ (entries|length|string)+'개의 일정이 등록되어 있어요.' if entries is not none else '아직 시간표를 등록하지 않았어요.' }}</p><p class="quiet">수업과 개인 일정을 추가·수정해요.</p></a>
+  <a class="account-card" href="{{ url_for('preferences') }}" data-fade><p class="eyebrow">MY INTERESTS</p><h2>관심 카테고리 <span>↗</span></h2><div class="interest-summary">{% for key in preferences %}<span>{{ categories[key] }}</span>{% else %}<p class="copy">관심 있는 활동을 골라주세요.</p>{% endfor %}</div><p class="quiet">함께하고 싶은 활동을 다시 선택해요.</p></a>
+</div>{% endblock %}
+{# 프로필·내 모임·시간표·관심 설정·로그아웃 진입점. 표시 데이터는 현재 세션 계정 기준이다. #}

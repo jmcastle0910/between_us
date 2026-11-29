@@ -1,0 +1,12 @@
+<div class="notification-widget" data-notification-widget data-cursor="{{ notification_cursor }}" data-csrf="{{ session['csrf_token'] }}">
+  <button class="notification-bell" type="button" aria-label="알림" aria-expanded="false" aria-controls="notification-panel">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+    <span class="news-dot" data-unread-all {% if not notification_state.count %}hidden{% endif %}><span class="sr-only">읽지 않은 알림</span></span>
+  </button>
+  <section class="notification-panel" id="notification-panel" aria-label="모임 알림" hidden>
+    <div class="notification-heading"><h2>우리의 새 소식</h2><button class="notification-clear" type="button" data-delete-all disabled>전체 삭제</button></div><p class="quiet">알림을 눌러 확인해 주세요. 안 읽은 소식부터 최대 50개를 보여드려요.</p>
+    <p class="notification-error" data-notification-error role="alert" hidden></p>
+    <div data-notification-list><p class="quiet">소식을 불러오는 중이에요.</p></div>
+  </section>
+</div>
+{# 알림 종과 목록 컨테이너. cursor는 새 메시지 기준, csrf는 읽음 POST용이며 목록 열기만으로 읽음 처리하지 않는다. #}

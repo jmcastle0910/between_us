@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>환영해요 · 우리의 틈</title><link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}"></head>
+<body>
+  <div class="ambient" aria-hidden="true"><div class="wash wash-one"></div><div class="wash wash-two"></div></div>
+  <main class="login-layout"><section class="login-panel welcome-panel">
+    <img class="brand-logo" src="{{ url_for('static', filename='images/between-us-logo-black-exact.png') }}" alt="우리의 틈" width="1774" height="887">
+    <div class="intro"><p class="eyebrow">우리의 시간이 만나는 곳</p><h1>{{ session['name'] }}님, 반가워요.</h1><p class="intro-copy">우리의 틈에 오신 걸 환영해요.</p><p class="welcome-note">로그인 완료 · {{ session['student_id'] }}</p></div>
+    <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}"><button class="login-button" type="submit"><span>로그아웃</span><span aria-hidden="true">↗</span></button></form>
+  </section></main>
+</body>
+</html>
+{# 초기 환영 시안 보관본. 현재 /welcome은 onboarding.html을 사용하므로 이 파일은 라우트에서 렌더링하지 않는다. #}

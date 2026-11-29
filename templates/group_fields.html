@@ -1,0 +1,17 @@
+<label>모임 제목<input name="title" value="{{ values.title|default('') }}" maxlength="60" required placeholder="예: 공강 한 시간, 같이 공부해요"></label>
+<div class="form-row"><label>카테고리<select name="category" required>{% for key,label in categories.items() %}<option value="{{ key }}" {% if values.category|default('')==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label><label>최대 인원 <small>모임장 포함</small><input type="number" name="max_members" value="{{ values.max_members|default(4) }}" min="2" max="100" required></label></div>
+{% set weekly = values.recurrence|default('once')=='weekly' %}
+<label>모임 형태<select name="recurrence" data-recurrence><option value="once">한 번 만나요</option><option value="weekly" {% if weekly %}selected{% endif %}>매주 만나요</option></select></label>
+<div data-schedule="once" {% if weekly %}hidden{% endif %}><div class="form-row">
+  <label>만나는 날짜·시간<input type="datetime-local" name="meeting" value="{{ values.meeting|default('') }}" required {% if weekly %}disabled{% endif %}></label>
+  <label>활동 종료 시간<input type="datetime-local" name="ends_at" value="{{ (values.ends_at|default(''))[:16] }}" required {% if weekly %}disabled{% endif %}></label>
+</div><p class="field-note">시작·종료 시간을 정해 주세요. 종료되면 목록과 게시판에서 자동으로 사라져요.</p></div>
+<div data-schedule="weekly" {% if not weekly %}hidden{% endif %}><div class="form-row">
+  <label>만나는 요일<select name="weekday" required {% if not weekly %}disabled{% endif %}>{% for day in ['월요일','화요일','수요일','목요일','금요일','토요일','일요일'] %}<option value="{{ loop.index0 }}" {% if (values.weekday|default(0)|int)==loop.index0 %}selected{% endif %}>{{ day }}</option>{% endfor %}</select></label>
+  <label>만나는 시간<input type="time" name="meeting_time" value="{{ values.meeting_time|default('') }}" required {% if not weekly %}disabled{% endif %}></label>
+</div><div class="form-row">
+  <label>활동 시작일<input type="date" name="activity_start" value="{{ values.activity_start|default('') }}" required {% if not weekly %}disabled{% endif %}></label>
+  <label>활동 종료일<input type="date" name="activity_end" value="{{ values.activity_end|default('') }}" required {% if not weekly %}disabled{% endif %}></label>
+</div><p class="field-note">활동 기간 안에서 매주 선택한 요일에 만나요. 종료일 밤 11:59까지 표시돼요.</p></div>
+<label>만나는 장소<input name="location" value="{{ values.location|default('') }}" maxlength="100" placeholder="예: 도서관 1층" required></label><label>모임 소개<textarea name="description" rows="6" maxlength="3000" required placeholder="어떤 모임인지, 누구와 함께하고 싶은지 편하게 적어주세요.">{{ values.description|default('') }}</textarea></label>
+{# 모임 개설/정보 수정 공통 입력. 일회성/매주 필드는 groups.js에서 전환하며 서버도 날짜·인원을 검증한다. #}

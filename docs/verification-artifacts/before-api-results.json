@@ -1,0 +1,26 @@
+{
+  "snapshot": "/private/tmp/between-us-pages.4jNDtX",
+  "records": [
+    {
+      "case": "비ASCII 로그인 CSRF",
+      "exception": "TypeError",
+      "message": "comparing strings with non-ASCII characters is not supported"
+    },
+    {
+      "case": "알림 since 상한 초과",
+      "exception": "OverflowError",
+      "message": "Python int too large to convert to SQLite INTEGER"
+    },
+    {
+      "case": "알림 전체 삭제 through 상한 초과",
+      "exception": "OverflowError",
+      "message": "Python int too large to convert to SQLite INTEGER"
+    },
+    {
+      "case": "알림 읽음 through 상한 초과",
+      "exception": "OverflowError",
+      "message": "Python int too large to convert to SQLite INTEGER"
+    }
+  ],
+  "scope": "당시 app.py/groups.py 보관본, 임시 DB"
+}

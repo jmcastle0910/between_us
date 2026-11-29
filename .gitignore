@@ -1,0 +1,30 @@
+# Python 가상환경과 실행 캐시
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 사용자 DB, 업로드와 비밀 설정은 공유하지 않는다.
+instance/
+.env
+.env.*
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-journal
+*.pem
+*.key
+
+# 운영체제·편집기 임시 파일
+.DS_Store
+._*
+~$*
+*.log

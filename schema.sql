@@ -1,0 +1,2 @@
+-- 초기 설계용 예약 파일이며 실행 스키마가 아니다. 별도로 실행할 필요가 없다.
+-- 실제 테이블 생성은 app.py의 schedule_db()와 groups.py의 SCHEMA/connect()에서 자동 처리한다.

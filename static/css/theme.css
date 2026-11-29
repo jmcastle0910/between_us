@@ -1,0 +1,43 @@
+/* Coolors: #606c38 / #283618 / #fefae0 / #dda15e / #bc6c25 */
+:root:root{--paper:#fefae0;--ink:#283618;--muted:#727653;--line:#e4d8af;--accent:#606c38;--olive:#606c38;--forest:#283618;--sand:#dda15e;--rust:#bc6c25;--surface:#fffdf3}
+html body{background:var(--paper);color:var(--ink)}
+html body .glow{background:radial-gradient(ellipse at 5% 20%,#606c3812,transparent 45%),radial-gradient(ellipse at 95% 85%,#dda15e35,transparent 50%)}
+html body .wash-one{background:#606c38;opacity:.11}html body .wash-two{background:#dda15e;opacity:.3}
+html body .wordmark,html body .header-label{color:var(--forest)}
+html body .primary,html body .login-button{background:var(--olive);color:var(--paper)}
+html body .primary:hover,html body .login-button:hover{background:var(--forest)}
+html body .secondary{background:#f4e5bb;border-color:#e1c48e;color:var(--forest)}
+html body .secondary:hover{background:#eed6a4}
+html body .eyebrow,html body .category,html body .small-link{color:#8a511f}
+html body .copy,html body .intro-copy,html body .remember{color:var(--muted)}
+html body .quiet,html body .field-note,html body .source-note,html body .form-note,html body .post-meta,html body .meta,html body .campus-label,html body footer,html body .site-footer{color:#797452}
+html body .text-button{border-color:var(--sand)}html body .tags span{border-color:#e0c98d;color:#7a5e31;background:#f9edc7}
+html body .input-wrap input,html body dialog input,html body dialog select,html body .group-form input,html body .group-form textarea,html body .group-form select{background:var(--surface);border-color:var(--line);color:var(--forest)}
+html body .input-wrap input:focus{border-color:var(--olive);box-shadow:0 0 0 3px #606c3818}
+html body .input-wrap>svg{stroke:#828760}html body .remember input:checked{background:var(--olive);border-color:var(--olive)}
+html body .whisper{color:var(--olive)}html body .w2,html body .w5,html body .w8,html body .w11,html body .w14{color:var(--rust)}
+html body .paper-panel,html body .board-preview,html body .group-card{background:var(--surface);border-color:var(--line)}
+html body .board-preview{border-top:3px solid var(--sand)}html body .board-preview:nth-child(even){border-top-color:var(--olive)}
+html body .time-summary{background:#efe8bf;border-color:#d9d1a0}
+html body .hero-art i{background:#d9dcad}html body .hero-art b{border-color:var(--rust)}html body .hero-art span{color:#825224}
+html body .tabs button{border-color:var(--line);color:#72704e;background:#fffdf360}html body .tabs .selected{background:var(--olive);color:var(--paper);border-color:var(--olive)}
+html body .visual.meal{background:var(--sand);color:var(--forest)}
+html body .visual.study{background:var(--olive);color:var(--paper)}
+html body .visual.book{background:var(--rust);color:var(--paper)}
+html body .visual.game{background:#f0d5a0;color:var(--forest)}
+html body .visual.exercise{background:var(--forest);color:var(--paper)}
+html body .visual.walk{background:#d4d6a3;color:var(--forest)}
+html body .visual.culture{background:#e8ba83;color:var(--forest)}
+html body .visual.chat{background:#b7bf88;color:var(--forest)}
+html body .badge,html body .mini-button{background:#e5e8bf;color:#425126;border-color:#c4cca1}
+html body .mini-button.muted{background:#f5e5cd;color:#875123;border-color:#e4c596}
+html body .notice{background:#e8eac8;border:1px solid #cbd2a4;color:var(--forest)}html body .notice.error{background:#f5ddbf;border-color:#e0b078;color:#824916}
+html body .error,html body .error-message,html body .danger{color:#994f16}
+html body .logout-button{color:#666d48;border-color:var(--line)}html body .logout-button:hover{background:#ece8bf}
+html body .preference-option{background:var(--surface);border-color:var(--line)}html body .preference-option:has(input:checked){background:#e5e7bf;border-color:var(--olive);color:var(--forest)}html body .preference-option:has(input:checked) i{color:var(--olive)}
+html body .schedule-scroll{background:var(--surface);border-color:var(--line)}html body .cell,html body .day{border-color:#ece4c7}html body .time{color:#797957}
+html body .class-block{background:#e5e7bd;color:var(--forest)}html body .class-block:nth-of-type(3n){background:#f1d3a3;color:#75451c}
+html body dialog{background:var(--paper);border-color:var(--line)}html body .loader{border-color:#d9dcb1;border-top-color:var(--olive)}
+html body .member-row,html body .meta{border-color:#e9dfbe}
+html body :focus-visible{outline-color:var(--olive)}
+/* 공통 팔레트와 기존 스타일의 색상 오버라이드. :root:root/html body는 기존 선택자보다 우선 적용하기 위한 것이다. */
